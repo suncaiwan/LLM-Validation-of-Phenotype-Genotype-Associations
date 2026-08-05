@@ -17,6 +17,8 @@ association against the GWAS Catalog and OMIM.
 | `pipeline/verification_engine.py` | Core GWAS + OMIM verification logic (evidence fusion, Ensembl checks, phenotype normalization) |
 | `JAMIA_abstract_all_file/8models_Generation.ipynb` | Generates the raw phenotype-gene/SNP associations from each LLM |
 | `JAMIA_abstract_all_file/LLM_CODE_ai_verified_final.ipynb` | Main pipeline: loads generated CSVs, runs verification, produces manuscript tables/figures |
+| `JAMIA_abstract_all_file/generate_euler.py` | Builds the Figure 6 area-proportional Euler diagrams; verifies every region count against pandas before rendering |
+| `JAMIA_abstract_all_file/nvenn_render_panel.R` | Renders one Euler panel via nVennR; called by `generate_euler.py` per panel |
 | `model_evidence_chi_square.py` | Standalone chi-square significance tests across models |
 | `run_all.py` | Executes the main notebook end-to-end from the command line |
 
@@ -38,7 +40,16 @@ jupyter notebook JAMIA_abstract_all_file/LLM_CODE_ai_verified_final.ipynb
 # Option B: CLI
 python run_all.py
 python run_all.py --only verify   # single stage
+
+# Figure 6 (Euler diagrams) — requires R with nVennR, jsonlite, rsvg installed
+python JAMIA_abstract_all_file/generate_euler.py
 ```
+
+`8models_Generation.ipynb` calls four LLM providers directly and needs its
+own API keys set in the environment (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`,
+`GOOGLE_API_KEY` or `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`). Only run it if
+you want to regenerate the raw model outputs from scratch — the rest of
+the pipeline consumes the CSVs it produces.
 
 ## Pipeline stages (notebook sections)
 
