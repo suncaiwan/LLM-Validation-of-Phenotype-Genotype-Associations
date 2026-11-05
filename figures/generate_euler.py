@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-# Builds the 6-panel Euler diagram (Figure 6). Layout comes from the real
-# nVennR R package (nvenn_render_panel.R); this script preps the per-panel
-# entity sets, calls it, and checks every region count against pandas
-# before compositing the combined figure.
+# Figure 6: six-panel Euler diagram of cross-model overlap, drawn with nVennR.
 import json
 import subprocess
 import sys
@@ -13,9 +10,9 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 
 HERE      = Path(__file__).resolve().parent
-GENE_FILE = HERE.parent / "phenotype_gene_verified_combined_by_api_with_gwas_omim_with_3_rate.xlsx"
-SNP_FILE  = HERE.parent / "phenotype_snp_verified_combined_by_api_with_gwas_omim_with_3_rate.xlsx"
-OUT_DIR   = HERE / "euler_nvenn_panels"
+GENE_FILE = HERE.parent / "data" / "Supplementary_Data_S1.xlsx"
+SNP_FILE  = HERE.parent / "data" / "Supplementary_Data_S2.xlsx"
+OUT_DIR   = HERE.parent / "results" / "euler_panels"
 R_SCRIPT  = HERE / "nvenn_render_panel.R"
 N_CYCLES  = 7000
 
@@ -35,12 +32,10 @@ TASK_ORDER = ["phenotype-gene-common", "phenotype-gene-rare", "gene-phenotype",
 TASK_LABELS = ["A. Phenotype-gene common", "B. Phenotype-gene rare", "C. Gene-phenotype",
                "D. Phenotype-SNP common",  "E. Phenotype-SNP rare",  "F. SNP-phenotype"]
 
-OUT_DIR.mkdir(exist_ok=True)
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def clean(v):
-    # pd.isna() check matters here: `v or ""` treats NaN as truthy and
-    # would collapse every SNP row into one fake "phenotype||nan" entity.
     if pd.isna(v):
         return ""
     return str(v).strip().lower()
@@ -74,8 +69,7 @@ def get_sets(task):
 
 
 def ground_truth_regions(sets):
-    """{frozenset(model_names): count}, computed directly from the raw
-    entity sets -- independent of any plotting/layout step."""
+    """Return {frozenset(model_names): count} from the entity sets."""
     member = defaultdict(set)
     for m, ents in sets.items():
         for e in ents:
@@ -147,12 +141,10 @@ print("\n" + verification_txt)
 
 if not all_ok:
     raise RuntimeError(
-        "Region-count verification FAILED for at least one panel -- see "
-        "euler_nvenn_panels/verification.txt for details. Refusing to build "
-        "a combined figure from unverified data."
+        f"Region counts do not match; see {OUT_DIR / 'verification.txt'}."
     )
 
-print("All panels verified against independent pandas computation (exact match). Building combined figure...")
+print("All region counts match. Building combined figure...")
 
 
 # combined PNG: 2x3 grid + shared legend
@@ -199,7 +191,7 @@ canvas.save(combined_png, dpi=(300, 300))
 print("Saved:", combined_png)
 
 
-# combined SVG (best-effort; PNG above is the primary deliverable)
+# combined SVG
 try:
     import svgutils.transform as sg
 

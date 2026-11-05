@@ -59,10 +59,10 @@ def apply_config_to_globals(cfg: dict[str, Any], g: dict[str, Any]) -> None:
     g["OMIM_API_KEY_GENE_BACKUP"] = cfg_key(cfg, "omim_api_key_gene_backup")
 
     g["USE_JAMIA_SUPPLEMENTARY_FOR_FIGURES"] = bool(cfg.get("use_jamia_supplementary_for_figures", False))
-    jamia_dir = pd / cfg.get("jamia_supplement_dir", "JAMIA_abstract_all_file")
+    jamia_dir = pd / cfg.get("jamia_supplement_dir", "data")
     g["JAMIA_SUPPLEMENT_DIR"] = jamia_dir
-    g["JAMIA_GENE_XLSX"] = jamia_dir / cfg.get("jamia_gene_xlsx", "Supplementary Data S1.xlsx")
-    g["JAMIA_SNP_XLSX"] = jamia_dir / cfg.get("jamia_snp_xlsx", "Supplementary Data S2.xlsx")
+    g["JAMIA_GENE_XLSX"] = jamia_dir / cfg.get("jamia_gene_xlsx", "Supplementary_Data_S1.xlsx")
+    g["JAMIA_SNP_XLSX"] = jamia_dir / cfg.get("jamia_snp_xlsx", "Supplementary_Data_S2.xlsx")
 
     g["FIGURE_EXPORT_DIR"] = pd / cfg.get("figure_export_dir", "figure_exports")
     g["NVENN_SVG_DIR"] = pd / cfg.get("nvenn_svg_dir", "nvenn_raw_svg")

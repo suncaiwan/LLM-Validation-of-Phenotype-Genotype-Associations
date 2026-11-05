@@ -1,75 +1,73 @@
-# LLM Phenotype–Gene/SNP Verification Pipeline
+# LLM Phenotype–Genotype Association Validation
 
-Reproducible pipeline for benchmarking four LLMs (Claude Sonnet 4.6, GPT-5.5,
-Gemini 3 Flash Preview, DeepSeek V4 Flash) on phenotype-gene and
-phenotype-SNP association generation, and verifying every generated
-association against the GWAS Catalog and OMIM.
+Code and supplementary data for *Assessing the Reliability of LLM-Generated
+Phenotype–Genotype Associations Through External Validation*.
 
-## Layout
+Four LLMs (Claude Sonnet 4.6, GPT-5.5, Gemini 3 Flash Preview, DeepSeek V4 Flash)
+generated phenotype–gene and phenotype–SNP associations, and each association was
+verified against the GWAS Catalog and OMIM.
 
-| Path | Role |
+## Repository layout
+
+| Path | Contents |
 |---|---|
-| `config.yaml` | Paths, model list, OMIM API keys (gitignored — never commit this file) |
-| `pipeline/config.py` | Loads `config.yaml` into notebook-style globals |
-| `pipeline/io.py` | Path helpers, verified-workbook selection |
-| `pipeline/plot_style.py` | Shared matplotlib defaults |
-| `pipeline/runner.py` | Loads `verification_engine.py` fresh from disk on each call |
-| `pipeline/verification_engine.py` | Core GWAS + OMIM verification logic (evidence fusion, Ensembl checks, phenotype normalization) |
-| `JAMIA_abstract_all_file/8models_Generation.ipynb` | Generates the raw phenotype-gene/SNP associations from each LLM |
-| `JAMIA_abstract_all_file/LLM_CODE_ai_verified_final.ipynb` | Main pipeline: loads generated CSVs, runs verification, produces manuscript tables/figures |
-| `JAMIA_abstract_all_file/generate_euler.py` | Builds the Figure 6 area-proportional Euler diagrams; verifies every region count against pandas before rendering |
-| `JAMIA_abstract_all_file/nvenn_render_panel.R` | Renders one Euler panel via nVennR; called by `generate_euler.py` per panel |
-| `model_evidence_chi_square.py` | Standalone chi-square significance tests across models |
-| `run_all.py` | Executes the main notebook end-to-end from the command line |
+| `data/` | Supplementary Data S1–S5 |
+| `analysis/` | Table 3, Supplementary Tables S5–S6, Figures 3–5 |
+| `figures/` | Figure 6 |
+| `notebooks/generation.ipynb` | Generation of associations from the four models |
+| `notebooks/verification_analysis.ipynb` | GWAS Catalog and OMIM verification and summary tables |
+| `pipeline/` | Verification engine and shared helpers |
+| `supplementary_runs/` | Search-off, few-shot and repeated-run generation; search source classification |
+| `run_all.py` | Runs the verification notebook from the command line |
 
-## Quick start
+## Supplementary data
+
+| File | Contents |
+|---|---|
+| `Supplementary_Data_S1` | Full phenotype–gene relation-level validation output |
+| `Supplementary_Data_S2` | Full phenotype–SNP relation-level validation output |
+| `Supplementary_Data_S3` | Phenotype normalization and ontology mapping results |
+| `Supplementary_Data_S4` | Manual validation of 300 sampled associations |
+| `Supplementary_Data_S5` | Web search sources and classification of unmatched associations in the supplementary runs |
+
+## Reproducing the statistics and figures
+
+These scripts read `data/` and write to `results/`. No API keys are needed.
 
 ```bash
 pip install -r requirements.txt
-
-# 1. Copy config.yaml and fill in your own OMIM API keys (never commit this file)
-vim config.yaml
-
-# 2. Download the GWAS Catalog associations file (not committed — too large)
-#    https://www.ebi.ac.uk/gwas/api/search/downloads/alternative
-#    Save it at the path given by gwas_catalog_tsv in config.yaml
-
-# Option A: run the notebook top to bottom
-jupyter notebook JAMIA_abstract_all_file/LLM_CODE_ai_verified_final.ipynb
-
-# Option B: CLI
-python run_all.py
-python run_all.py --only verify   # single stage
-
-# Figure 6 (Euler diagrams) — requires R with nVennR, jsonlite, rsvg installed
-python JAMIA_abstract_all_file/generate_euler.py
+cd analysis
+python tables.py     # Table 3, Supplementary Tables S5 and S6
+python figure3.py
+python figure4.py
+python figure5.py
+cd ..
+python figures/generate_euler.py    # Figure 6; requires R with nVennR, jsonlite and rsvg
 ```
 
-`8models_Generation.ipynb` calls four LLM providers directly and needs its
-own API keys set in the environment (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`,
-`GOOGLE_API_KEY` or `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`). Only run it if
-you want to regenerate the raw model outputs from scratch — the rest of
-the pipeline consumes the CSVs it produces.
+## Running verification
 
-## Pipeline stages (notebook sections)
+1. Copy `config.example.yaml` to `config.yaml` and add your OMIM API keys.
+2. Download the [GWAS Catalog associations file](https://www.ebi.ac.uk/gwas/api/search/downloads/alternative)
+   to the path set by `gwas_catalog_tsv`.
+3. Run `python run_all.py`, or open `notebooks/verification_analysis.ipynb`.
 
-1. **Configuration** — load `config.yaml`
-2. **Data preparation, verification & analytics** — one continuous section:
-   - Load per-model, per-task CSVs into combined gene/SNP workbooks
-   - GWAS Catalog + OMIM verification with Strong/Moderate/Weak/None evidence tiers
-   - Structured tables, documentation-rate heatmaps, and manuscript figures
-3. **Statistical tests** — chi-square model comparisons with Bonferroni correction
+## Running generation
 
-## OMIM API keys
+Set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY` and `DEEPSEEK_API_KEY`
+in the environment, then run `notebooks/generation.ipynb`. For the supplementary
+experiments:
 
-Never commit real keys. Set them in your local `config.yaml` (already
-gitignored):
+```bash
+cd supplementary_runs
+python run.py --models gpt-5.5 claude-sonnet-4-6 gemini-3-flash-preview deepseek-v4-flash \
+              --configs baseline_r1 baseline_r2 baseline_r3 search_off fewshot
+python sources.py --glob "runs/*/*.json" --out sources.csv
+```
 
-| Field | Used for |
-|---|---|
-| `omim_api_key_snp` | SNP-task verification |
-| `omim_api_key_gene` | Gene-task verification (primary) |
-| `omim_api_key_gene_backup` | Gene-task verification (fallback when the primary key is rate-limited) |
+Raw API responses are not included in this repository. The sources they returned
+are listed in Supplementary Data S5.
 
-If a key was ever committed to git history, rotate it at
-[OMIM](https://www.omim.org/api) before making the repository public.
+## License
+
+MIT. See `LICENSE`.

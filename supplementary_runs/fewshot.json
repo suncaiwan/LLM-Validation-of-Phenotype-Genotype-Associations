@@ -1,0 +1,627 @@
+{
+ "seed": 20261025,
+ "n_shots": 2,
+ "answers_per_shot": 6,
+ "sources": "GWAS Catalog (local TSV) / OMIM API only",
+ "phenotype-gene-common": {
+  "shots": [
+   {
+    "input": "Hypertension",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Hypertension",
+     "Gene": [
+      "FTO",
+      "ATP2B1",
+      "NOS3",
+      "INSR",
+      "ARHGAP42",
+      "CACNB2"
+     ]
+    },
+    "provenance": [
+     {
+      "gene": "FTO",
+      "p": 9e-57,
+      "pmid": "39024449",
+      "trait": "hypertension"
+     },
+     {
+      "gene": "ATP2B1",
+      "p": 9e-54,
+      "pmid": "35652341",
+      "trait": "hypertension"
+     },
+     {
+      "gene": "NOS3",
+      "p": 5e-52,
+      "pmid": "39789286",
+      "trait": "hypertension"
+     },
+     {
+      "gene": "INSR",
+      "p": 3e-48,
+      "pmid": "39789286",
+      "trait": "hypertension"
+     },
+     {
+      "gene": "ARHGAP42",
+      "p": 9e-48,
+      "pmid": "39789286",
+      "trait": "hypertension"
+     },
+     {
+      "gene": "CACNB2",
+      "p": 1e-43,
+      "pmid": "35652341",
+      "trait": "hypertension"
+     }
+    ]
+   },
+   {
+    "input": "Alzheimer's Disease",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Alzheimer's Disease",
+     "Gene": [
+      "APOC1",
+      "TOMM40",
+      "NECTIN2",
+      "BCAM",
+      "BCL3",
+      "CLU"
+     ]
+    },
+    "provenance": [
+     {
+      "gene": "APOC1",
+      "p": 2e-308,
+      "pmid": "39537608",
+      "trait": "Alzheimer disease"
+     },
+     {
+      "gene": "TOMM40",
+      "p": 1e-295,
+      "pmid": "20460622",
+      "trait": "Alzheimer disease"
+     },
+     {
+      "gene": "NECTIN2",
+      "p": 3e-194,
+      "pmid": "30617256",
+      "trait": "Alzheimer disease"
+     },
+     {
+      "gene": "BCAM",
+      "p": 6e-127,
+      "pmid": "39537608",
+      "trait": "Alzheimer disease"
+     },
+     {
+      "gene": "BCL3",
+      "p": 4e-52,
+      "pmid": "39537608",
+      "trait": "Alzheimer disease"
+     },
+     {
+      "gene": "CLU",
+      "p": 2e-44,
+      "pmid": "35379992",
+      "trait": "Alzheimer disease"
+     }
+    ]
+   }
+  ]
+ },
+ "phenotype-gene-rare": {
+  "shots": [
+   {
+    "input": "Opsismodysplasia",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Opsismodysplasia",
+     "Gene": [
+      "INPPL1"
+     ]
+    },
+    "provenance": [
+     {
+      "gene": "INPPL1",
+      "omim_gene_mim": 600829,
+      "omim_phenotype": "Opsismodysplasia",
+      "omim_phenotype_mim": 258480
+     }
+    ]
+   },
+   {
+    "input": "Teebi hypertelorism syndrome",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Teebi hypertelorism syndrome",
+     "Gene": [
+      "SPECC1L",
+      "CDH11"
+     ]
+    },
+    "provenance": [
+     {
+      "gene": "SPECC1L",
+      "omim_gene_mim": 614140,
+      "omim_phenotype": "Teebi hypertelorism syndrome 1",
+      "omim_phenotype_mim": 145420
+     },
+     {
+      "gene": "CDH11",
+      "omim_gene_mim": 600023,
+      "omim_phenotype": "Teebi hypertelorism syndrome 2",
+      "omim_phenotype_mim": 619736
+     }
+    ]
+   }
+  ]
+ },
+ "gene-phenotype": {
+  "shots": [
+   {
+    "input": "TP53",
+    "tier": "strong",
+    "answer": {
+     "Gene": "TP53",
+     "phenotype": [
+      "sex hormone-binding globulin measurement",
+      "level of thialysine N-epsilon-acetyltransferase in blood",
+      "heel bone mineral density, sex hormone-binding globulin measurement",
+      "uterine fibroid",
+      "Uterine leiomyoma",
+      "testosterone measurement"
+     ]
+    },
+    "provenance": [
+     {
+      "trait": "sex hormone-binding globulin measurement",
+      "p": 0.0,
+      "pmid": "33462484"
+     },
+     {
+      "trait": "level of thialysine N-epsilon-acetyltransferase in blood",
+      "p": 1e-242,
+      "pmid": "39789286"
+     },
+     {
+      "trait": "heel bone mineral density, sex hormone-binding globulin measurement",
+      "p": 7e-214,
+      "pmid": "37615194"
+     },
+     {
+      "trait": "uterine fibroid",
+      "p": 3e-132,
+      "pmid": "40050615"
+     },
+     {
+      "trait": "Uterine leiomyoma",
+      "p": 2e-121,
+      "pmid": "40069456"
+     },
+     {
+      "trait": "testosterone measurement",
+      "p": 1e-117,
+      "pmid": "33462484"
+     }
+    ]
+   },
+   {
+    "input": "VEGFA",
+    "tier": "strong",
+    "answer": {
+     "Gene": "VEGFA",
+     "phenotype": [
+      "hemoglobin measurement",
+      "body height",
+      "hematocrit",
+      "level of vascular endothelial growth factor receptor 1 in blood serum",
+      "vascular endothelial growth factor A level",
+      "BMI-adjusted waist-hip ratio"
+     ]
+    },
+    "provenance": [
+     {
+      "trait": "hemoglobin measurement",
+      "p": 9.999999999999999e-51,
+      "pmid": "32327693"
+     },
+     {
+      "trait": "body height",
+      "p": 2.0000000000000003e-34,
+      "pmid": "36224396"
+     },
+     {
+      "trait": "hematocrit",
+      "p": 3e-22,
+      "pmid": "27863252"
+     },
+     {
+      "trait": "level of vascular endothelial growth factor receptor 1 in blood serum",
+      "p": 5e-22,
+      "pmid": "39789286"
+     },
+     {
+      "trait": "vascular endothelial growth factor A level",
+      "p": 3e-20,
+      "pmid": "39789286"
+     },
+     {
+      "trait": "BMI-adjusted waist-hip ratio",
+      "p": 3e-19,
+      "pmid": "31669095"
+     }
+    ]
+   }
+  ]
+ },
+ "phenotype-snp-common": {
+  "shots": [
+   {
+    "input": "Type 2 diabetes",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Type 2 diabetes",
+     "SNP": [
+      "KCNQ1:rs2237897",
+      "TCF7L2:rs7903146",
+      "TCF7L2:rs35011184",
+      "CDKN2B-AS1:rs10811661",
+      "CDKAL1:rs7766070",
+      "TCF7L2:rs34872471"
+     ]
+    },
+    "provenance": [
+     {
+      "snp": "rs2237897",
+      "gene": "KCNQ1",
+      "p": 0.0,
+      "pmid": "38374256",
+      "trait": "type 2 diabetes mellitus"
+     },
+     {
+      "snp": "rs7903146",
+      "gene": "TCF7L2",
+      "p": 0.0,
+      "pmid": "39379762",
+      "trait": "type 2 diabetes mellitus"
+     },
+     {
+      "snp": "rs35011184",
+      "gene": "TCF7L2",
+      "p": 0.0,
+      "pmid": "32541925",
+      "trait": "type 2 diabetes mellitus"
+     },
+     {
+      "snp": "rs10811661",
+      "gene": "CDKN2B-AS1",
+      "p": 0.0,
+      "pmid": "38374256",
+      "trait": "type 2 diabetes mellitus"
+     },
+     {
+      "snp": "rs7766070",
+      "gene": "CDKAL1",
+      "p": 0.0,
+      "pmid": "38374256",
+      "trait": "type 2 diabetes mellitus"
+     },
+     {
+      "snp": "rs34872471",
+      "gene": "TCF7L2",
+      "p": 0.0,
+      "pmid": "38685053",
+      "trait": "type 2 diabetes mellitus"
+     }
+    ]
+   },
+   {
+    "input": "Osteoporosis",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Osteoporosis",
+     "SNP": [
+      "LINC02341:rs9533090",
+      "CCDC170:rs4869741",
+      "CCDC170:rs4870044",
+      "LINC02341:rs9533095",
+      "FAM3C:rs56364616",
+      "FAM3C:rs917726"
+     ]
+    },
+    "provenance": [
+     {
+      "snp": "rs9533090",
+      "gene": "LINC02341",
+      "p": 6e-23,
+      "pmid": "39024449",
+      "trait": "osteoporosis"
+     },
+     {
+      "snp": "rs4869741",
+      "gene": "CCDC170",
+      "p": 3e-20,
+      "pmid": "39024449",
+      "trait": "osteoporosis"
+     },
+     {
+      "snp": "rs4870044",
+      "gene": "CCDC170",
+      "p": 5e-20,
+      "pmid": "39024449",
+      "trait": "osteoporosis"
+     },
+     {
+      "snp": "rs9533095",
+      "gene": "LINC02341",
+      "p": 1e-18,
+      "pmid": "39024449",
+      "trait": "osteoporosis"
+     },
+     {
+      "snp": "rs56364616",
+      "gene": "FAM3C",
+      "p": 3e-18,
+      "pmid": "39024449",
+      "trait": "osteoporosis"
+     },
+     {
+      "snp": "rs917726",
+      "gene": "FAM3C",
+      "p": 1e-17,
+      "pmid": "39024449",
+      "trait": "osteoporosis"
+     }
+    ]
+   }
+  ]
+ },
+ "phenotype-snp-rare": {
+  "shots": [
+   {
+    "input": "Opsismodysplasia",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Opsismodysplasia",
+     "SNP": [
+      "INPPL1:rs397514508",
+      "INPPL1:rs397514509",
+      "INPPL1:rs797044468",
+      "INPPL1:rs655423",
+      "INPPL1:rs397514510",
+      "INPPL1:rs797044469"
+     ]
+    },
+    "provenance": [
+     {
+      "snp": "rs397514508",
+      "gene": "INPPL1",
+      "omim_gene_mim": 600829,
+      "omim_allelic_variant": 1,
+      "omim_variant_name": "OPSISMODYSPLASIA",
+      "omim_phenotype": "Opsismodysplasia",
+      "omim_phenotype_mim": 258480
+     },
+     {
+      "snp": "rs397514509",
+      "gene": "INPPL1",
+      "omim_gene_mim": 600829,
+      "omim_allelic_variant": 2,
+      "omim_variant_name": "OPSISMODYSPLASIA",
+      "omim_phenotype": "Opsismodysplasia",
+      "omim_phenotype_mim": 258480
+     },
+     {
+      "snp": "rs797044468",
+      "gene": "INPPL1",
+      "omim_gene_mim": 600829,
+      "omim_allelic_variant": 3,
+      "omim_variant_name": "OPSISMODYSPLASIA",
+      "omim_phenotype": "Opsismodysplasia",
+      "omim_phenotype_mim": 258480
+     },
+     {
+      "snp": "rs655423",
+      "gene": "INPPL1",
+      "omim_gene_mim": 600829,
+      "omim_allelic_variant": 4,
+      "omim_variant_name": "OPSISMODYSPLASIA",
+      "omim_phenotype": "Opsismodysplasia",
+      "omim_phenotype_mim": 258480
+     },
+     {
+      "snp": "rs397514510",
+      "gene": "INPPL1",
+      "omim_gene_mim": 600829,
+      "omim_allelic_variant": 5,
+      "omim_variant_name": "OPSISMODYSPLASIA",
+      "omim_phenotype": "Opsismodysplasia",
+      "omim_phenotype_mim": 258480
+     },
+     {
+      "snp": "rs797044469",
+      "gene": "INPPL1",
+      "omim_gene_mim": 600829,
+      "omim_allelic_variant": 6,
+      "omim_variant_name": "OPSISMODYSPLASIA",
+      "omim_phenotype": "Opsismodysplasia",
+      "omim_phenotype_mim": 258480
+     }
+    ]
+   },
+   {
+    "input": "Teebi hypertelorism syndrome",
+    "tier": "strong",
+    "answer": {
+     "phenotype": "Teebi hypertelorism syndrome",
+     "SNP": [
+      "SPECC1L:rs387907108",
+      "SPECC1L:rs786201030",
+      "SPECC1L:rs786201031",
+      "SPECC1L:rs1569420537",
+      "SPECC1L:rs1569420596",
+      "SPECC1L:rs1569420590"
+     ]
+    },
+    "provenance": [
+     {
+      "snp": "rs387907108",
+      "gene": "SPECC1L",
+      "omim_gene_mim": 614140,
+      "omim_allelic_variant": 1,
+      "omim_variant_name": "FACIAL CLEFTING, OBLIQUE, 1 (1 patient)",
+      "omim_phenotype": "Teebi hypertelorism syndrome 1",
+      "omim_phenotype_mim": 145420
+     },
+     {
+      "snp": "rs786201030",
+      "gene": "SPECC1L",
+      "omim_gene_mim": 614140,
+      "omim_allelic_variant": 2,
+      "omim_variant_name": "TEEBI HYPERTELORISM SYNDROME 1",
+      "omim_phenotype": "Teebi hypertelorism syndrome 1",
+      "omim_phenotype_mim": 145420
+     },
+     {
+      "snp": "rs786201031",
+      "gene": "SPECC1L",
+      "omim_gene_mim": 614140,
+      "omim_allelic_variant": 3,
+      "omim_variant_name": "TEEBI HYPERTELORISM SYNDROME 1",
+      "omim_phenotype": "Teebi hypertelorism syndrome 1",
+      "omim_phenotype_mim": 145420
+     },
+     {
+      "snp": "rs1569420537",
+      "gene": "SPECC1L",
+      "omim_gene_mim": 614140,
+      "omim_allelic_variant": 4,
+      "omim_variant_name": "TEEBI HYPERTELORISM SYNDROME 1",
+      "omim_phenotype": "Teebi hypertelorism syndrome 1",
+      "omim_phenotype_mim": 145420
+     },
+     {
+      "snp": "rs1569420596",
+      "gene": "SPECC1L",
+      "omim_gene_mim": 614140,
+      "omim_allelic_variant": 5,
+      "omim_variant_name": "TEEBI HYPERTELORISM SYNDROME 1",
+      "omim_phenotype": "Teebi hypertelorism syndrome 1",
+      "omim_phenotype_mim": 145420
+     },
+     {
+      "snp": "rs1569420590",
+      "gene": "SPECC1L",
+      "omim_gene_mim": 614140,
+      "omim_allelic_variant": 6,
+      "omim_variant_name": "TEEBI HYPERTELORISM SYNDROME 1",
+      "omim_phenotype": "Teebi hypertelorism syndrome 1",
+      "omim_phenotype_mim": 145420
+     }
+    ]
+   }
+  ]
+ },
+ "snp-phenotype": {
+  "shots": [
+   {
+    "input": "rs9349205",
+    "tier": "strong",
+    "answer": {
+     "SNP": "rs9349205",
+     "phenotype": [
+      "mean corpuscular hemoglobin",
+      "erythrocyte volume",
+      "red blood cell density",
+      "mean reticulocyte volume",
+      "erythrocyte count",
+      "mean corpuscular hemoglobin concentration"
+     ]
+    },
+    "provenance": [
+     {
+      "trait": "mean corpuscular hemoglobin",
+      "p": 0.0,
+      "pmid": "32888494"
+     },
+     {
+      "trait": "erythrocyte volume",
+      "p": 0.0,
+      "pmid": "34594039"
+     },
+     {
+      "trait": "red blood cell density",
+      "p": 0.0,
+      "pmid": "32888493"
+     },
+     {
+      "trait": "mean reticulocyte volume",
+      "p": 0.0,
+      "pmid": "32888494"
+     },
+     {
+      "trait": "erythrocyte count",
+      "p": 9.999999999999999e-290,
+      "pmid": "30595370"
+     },
+     {
+      "trait": "mean corpuscular hemoglobin concentration",
+      "p": 9.999999999999999e-288,
+      "pmid": "39024449"
+     }
+    ]
+   },
+   {
+    "input": "rs7903146",
+    "tier": "outside_table1_strong",
+    "answer": {
+     "SNP": "rs7903146",
+     "phenotype": [
+      "type 2 diabetes mellitus",
+      "diabetes mellitus, Drugs used in diabetes use measurement",
+      "diabetic retinopathy",
+      "diabetic eye disease",
+      "diabetic neuropathy",
+      "HbA1c measurement"
+     ]
+    },
+    "provenance": [
+     {
+      "trait": "type 2 diabetes mellitus",
+      "p": 0.0,
+      "pmid": "35551307"
+     },
+     {
+      "trait": "diabetes mellitus, Drugs used in diabetes use measurement",
+      "p": 1e-302,
+      "pmid": "39024449"
+     },
+     {
+      "trait": "diabetic retinopathy",
+      "p": 3e-271,
+      "pmid": "39024449"
+     },
+     {
+      "trait": "diabetic eye disease",
+      "p": 6e-259,
+      "pmid": "39024449"
+     },
+     {
+      "trait": "diabetic neuropathy",
+      "p": 8e-236,
+      "pmid": "39024449"
+     },
+     {
+      "trait": "HbA1c measurement",
+      "p": 8e-234,
+      "pmid": "39789286"
+     }
+    ]
+   }
+  ]
+ }
+}

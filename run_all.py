@@ -5,7 +5,7 @@ Run the full LLM verification pipeline (notebook-equivalent, top to bottom).
 Usage:
     python run_all.py
     python run_all.py --config /path/to/config.yaml
-    python run_all.py --only prepare|verify|analytics|stats
+    python run_all.py --only prepare|verify|analytics
 """
 
 from __future__ import annotations
@@ -20,13 +20,12 @@ from nbconvert.preprocessors import ExecutePreprocessor
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_NOTEBOOK = ROOT / "JAMIA_abstract_all_file" / "LLM_CODE_ai_verified_final.ipynb"
+DEFAULT_NOTEBOOK = ROOT / "notebooks" / "verification_analysis.ipynb"
 
 STAGE_MARKERS = {
     "prepare": "## 2. Data preparation",
     "verify": "### Verification",
     "analytics": "### Analytics",
-    "stats": "## 3. Statistical tests",
 }
 
 

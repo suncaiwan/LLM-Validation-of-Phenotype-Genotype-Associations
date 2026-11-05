@@ -1,0 +1,77 @@
+# LLM phenotype–gene/SNP verification pipeline configuration.
+# Copy this file to config.yaml and add your OMIM API keys.
+
+project_dir: .
+
+# Input: 4 models × 6 task CSVs (same column schema in every file)
+models:
+  - claude-sonnet-4-6
+  - deepseek-v4-flash
+  - gemini-3-flash-preview
+  - gpt-5.5
+
+model_file_prefix:
+  claude-sonnet-4-6: claude_sonnet_4_6_default_
+  deepseek-v4-flash: deepseek_v4_flash_default_
+  gemini-3-flash-preview: gemini_3_flash_preview_default_
+  gpt-5.5: gpt_5_5_default_
+
+task_files:
+  - phenotype-gene-common.csv
+  - phenotype-gene-rare.csv
+  - gene-phenotype.csv
+  - phenotype-snp-common.csv
+  - phenotype-snp-rare.csv
+  - snp-phenotype.csv
+
+task_order:
+  - phenotype-gene-common
+  - phenotype-gene-rare
+  - gene-phenotype
+  - phenotype-snp-common
+  - phenotype-snp-rare
+  - snp-phenotype
+
+task_display_names:
+  phenotype-gene-common: "Phenotype–gene (common)"
+  phenotype-gene-rare: "Phenotype–gene (rare)"
+  gene-phenotype: "Gene–phenotype"
+  phenotype-snp-common: "Phenotype–SNP (common)"
+  phenotype-snp-rare: "Phenotype–SNP (rare)"
+  snp-phenotype: "SNP–phenotype"
+
+# Intermediate / output workbooks (relative to project_dir)
+gene_input_xlsx: phenotype_gene_verified_combined_by_api.xlsx
+snp_input_xlsx: phenotype_snp_verified_combined_by_api.xlsx
+gene_output_xlsx: phenotype_gene_verified_combined_by_api_with_gwas_omim_with_3_rate.xlsx
+snp_output_xlsx: phenotype_snp_verified_combined_by_api_with_gwas_omim_with_3_rate.xlsx
+summary_xlsx: verification_structured_summary.xlsx
+
+# External resources
+gwas_catalog_tsv: gwas-catalog-download-associations-alt-full.tsv
+# Download: https://www.ebi.ac.uk/gwas/api/search/downloads/alternative
+gwas_catalog_url: https://www.ebi.ac.uk/gwas/api/search/downloads/alternative
+
+# Verification scope: both | gene | snp
+verification_scope: both
+run_verification_modes: null  # null = run gene + snp
+
+# OMIM API keys
+omim_api_key_snp: ""
+omim_api_key_gene: ""
+omim_api_key_gene_backup: ""
+omim_api_key: ""
+
+# Supplementary data used to reproduce figures
+use_jamia_supplementary_for_figures: false
+jamia_supplement_dir: data
+jamia_gene_xlsx: Supplementary_Data_S1.xlsx
+jamia_snp_xlsx: Supplementary_Data_S2.xlsx
+
+# Output directories
+figure_export_dir: figure_exports
+nvenn_svg_dir: nvenn_raw_svg
+
+# Runtime
+verbose: false
+export_audit: true

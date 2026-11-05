@@ -1,9 +1,5 @@
-# Renders one nVennR panel from a JSON entity-set file. Called by
-# generate_euler.py via subprocess, once per panel.
-#
+# Renders one Euler panel with nVennR; called by generate_euler.py.
 # Usage: Rscript nvenn_render_panel.R <input_json> <out_svg> <out_counts_json> <n_cycles>
-# input_json = {"model-1": ["key1","key2",...], ...}, keys in MODEL_ORDER
-# (order matters -- it drives the color mapping).
 suppressMessages({
   library(nVennR)
   library(jsonlite)
@@ -52,8 +48,7 @@ showSVG(
   fontScale    = 1.9
 )
 
-# nVennR hardcodes font-family: Arial in the SVG it writes -- swap to
-# Times New Roman for consistency with every other figure in the paper.
+# Use Times New Roman in the SVG.
 svg_text <- readLines(out_svg, warn = FALSE)
 svg_text <- gsub("font-family: Arial;", "font-family: 'Times New Roman', Times, serif;", svg_text, fixed = TRUE)
 writeLines(svg_text, out_svg)
@@ -62,8 +57,7 @@ rsvg_png(out_svg, out_png, width = 1400, height = 1000)
 
 regs <- listVennRegions(myV, na.rm = TRUE)
 counts <- sapply(regs, length)
-# nVennR region names look like "1, 0, 1 (Name1, Name3)" -- pull out the
-# parenthesized model list, which is what we key the JSON export on.
+# Keep the model list from region names such as "1, 0, 1 (Name1, Name3)".
 region_names <- sub(".*\\((.*)\\)", "\\1", names(counts))
 out_list <- setNames(as.list(as.integer(counts)), region_names)
 write(toJSON(out_list, auto_unbox = TRUE), out_counts)

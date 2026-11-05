@@ -56,7 +56,7 @@ def pick_verified_xlsx(
         if i > 0 and warn_on_fallback:
             warnings.warn(
                 f"{label}: using {name} (preferred {candidates[0]} not found under {root}). "
-                "Re-run verification (OMIM keys: see KEY1/KEY2/KEY3 in config.yaml).",
+                "Re-run verification.",
                 stacklevel=2,
             )
         return p
@@ -65,13 +65,9 @@ def pick_verified_xlsx(
         parts = ", ".join(f"{name} ({n} rows)" for name, n in stale)
         raise RuntimeError(
             f"No complete {label} verification output under {root}.\n"
-            f"  Expected: >= {min_rows} rows (matches your CSV export).\n"
-            f"  Preferred file (not found or too small): {candidates[0]}\n"
-            f"  Stale partial file(s) on disk: {parts}\n"
-            "This usually means Verification has not finished for SNP yet "
-            "(or OMIM keys were missing so you skipped re-verification).\n"
-            "Fix: confirm KEY1/KEY2/KEY3 are filled in config.yaml -> run the Verification cell "
-            f"-> see 'Saved: {candidates[0]}' ({min_rows}+ rows) -> then re-run Analytics."
+            f"  Expected at least {min_rows} rows.\n"
+            f"  Files found with fewer rows: {parts}\n"
+            "Run the verification cell, then re-run the analytics cells."
         )
     raise FileNotFoundError(
         f"Missing {label} workbook under {root}. Tried: " + ", ".join(candidates)

@@ -1,44 +1,26 @@
 # Python
 __pycache__/
 *.py[cod]
-.Python
 .venv/
 venv/
-
-# Jupyter
 .ipynb_checkpoints/
+.DS_Store
 
-# Secrets (OMIM keys live in config.yaml locally)
+# Secrets
 .env
 *.env
+*.env.*
 config.yaml
-_tmp_*key*
 *.key
 
-# Scratch / diagnostic files from local debugging sessions
-_diagnostic_*
-*.before_*_backup
-old_supplementary_backup/
+# Generated outputs
+results/
+supplementary_runs/runs/
+figure_exports/
+nvenn_raw_svg/
 
-# Large / generated data (download or reproduce locally)
+# Downloaded and intermediate data
 gwas-catalog-download-associations-alt-full.tsv
 *.xlsx
-phenotype_replacement_audit.xlsx
-verification_structured_summary.xlsx
-figure_exports/
-Table3_stats.docx
-
-# Old dev notebooks (not part of release)
-LLM_CODE_ai_verified.ipynb
-LLM_CODE_ai_verified_4_7_only_changed_verification_method.ipynb
-LLM_CODE_ai_verified_4_11_both_verified_and_newfile.ipynb
-special put it in big.ipynb
-GWASOMIM percentage.ipynb
-Manual Annotation Summary Table.ipynb
-
-# Dev scripts
-fix_notebook.py
-refactor_pipeline_notebook.py
-split_verification_loader_cells.py
-prepare_github_release.py
-build_release.py
+*.csv
+!data/*.xlsx

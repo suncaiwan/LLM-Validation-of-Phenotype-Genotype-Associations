@@ -51,19 +51,10 @@ OMIM_API_KEY_GENE = ""  # optional separate key for gene sheet
 OMIM_API_KEY_SNP = ""  # optional separate key for SNP sheet
 OMIM_API_KEY = ""
 
-# ---------------------------------------------------------------------------
-# Which table(s) to run: edit RUN_VERIFICATION_MODES below, then re-run this
-# cell (Shift+Enter).
-#   None              -> run both gene + snp (default)
-#   ["gene"]          -> gene only: phenotype_gene_summary... -> phenotype_gene_verified...
-#   ["snp"]           -> snp only: phenotype_snp_summary...  -> phenotype_snp_verified...
-#   ["gene", "snp"]   -> same as None
-# ---------------------------------------------------------------------------
-RUN_VERIFICATION_MODES = None  # e.g. ["gene"] for gene only, ["snp"] for snp only
+# Tables to verify: None runs gene and SNP; ["gene"] or ["snp"] runs one.
+RUN_VERIFICATION_MODES = None
 
-# OMIM pacing: adaptive gap grows after 429/503, relaxes slowly after successes.
-# If you still see 429 immediately, your API key may be over daily quota — set OMIM_ENABLED=False
-# to finish the pipeline (GWAS / Ensembl unchanged); try OMIM again later.
+# OMIM request pacing: the gap grows after 429/503 responses and relaxes after successes.
 OMIM_ENABLED = True
 OMIM_ENABLED_GENE = True
 OMIM_ENABLED_SNP = True
@@ -74,8 +65,7 @@ OMIM_ADAPTIVE_GAP_MAX_SEC = 20.0
 OMIM_429_BACKOFF_FLOOR_SEC = 8.0
 OMIM_429_COOLDOWN_SEC = 45.0
 OMIM_429_BURST_COOLDOWN_AFTER = 2
-# After this many long cooldowns in one kernel session, stop all OMIM HTTP for remaining rows
-# (pipeline still finishes; GWAS/Ensembl unchanged). Set 0 to disable the circuit breaker.
+# Stop OMIM requests after this many long cooldowns; 0 disables the limit.
 OMIM_CIRCUIT_BREAKER_AFTER_EVENTS = 2
 
 OMIM_URL = "https://api.omim.org/api/entry/search"
@@ -196,13 +186,7 @@ def _omim_collect_strings(obj, max_depth=12, max_strings=48, _count=None):
 
 
 def _entry_gene_symbols(entry: dict) -> set:
-    """HGNC-like symbols present on the entry (lowercase, no spaces).
-
-    OMIM's geneMap.geneSymbols is a single comma-separated string (e.g.
-    "AKT1, CWS6"), not a JSON list. Split on comma so each alias becomes
-    its own set member — otherwise a query for "akt1" never matches the
-    unsplit "akt1,cws6" blob and the correct entry gets silently dropped.
-    """
+    """Return the lowercase gene symbols listed on an OMIM entry."""
     syms = set()
 
     def add(x):
@@ -298,7 +282,7 @@ def _omim_retry_wait(attempt: int, response):
 
 
 def _omim_fetch_entry_list(query: str, pipeline_mode: str):
-    """OMIM search: structured includes first (PDF), then fallback. Cache & limits are per pipeline_mode."""
+    """OMIM search: structured includes first, then fallback. Cache & limits are per pipeline_mode."""
     b = _omim_bucket(pipeline_mode)
     tag = f"[{pipeline_mode}]"
 
@@ -550,7 +534,7 @@ def genome_browser_gene_exists(raw_symbol: str):
 
 
 def omim_fairness_note(mode: str, anchor: str) -> str:
-    """PDF point (5): SNP vs gene tasks differ in OMIM coverage — document per row."""
+    """Describe OMIM coverage for a gene or SNP row."""
     if mode == "snp" and anchor == "rs_only":
         return "OMIM is gene–phenotype centric; rs-ID search is unreliable—weight GWAS more."
     if mode == "snp" and anchor == "gene":
@@ -579,8 +563,7 @@ def verify_omim(row, mode, gwas_df):
 
     queries = []
     anchor = "gene"
-    # Ensembl variation lookup is rsID-based; only SNP-mode rows call it. Gene-mode
-    # leaves these as n/a so the sheet does not look like a failed SNP check.
+    # Only SNP rows use the Ensembl variation lookup.
     snp_exists = "n/a"
     gb_source = "n/a"
     gb_note = "n/a"
@@ -641,7 +624,7 @@ def verify_omim(row, mode, gwas_df):
 
 
 def combine_evidence(omim_tier: str, gwas_tier: str) -> str:
-    """Step 4 final evidence level."""
+    """Combine the OMIM and GWAS tiers into the final evidence level."""
     if omim_tier == "Strong" and gwas_tier == "Strong":
         return "Strong"
     if omim_tier == "Strong" or gwas_tier == "Strong":
@@ -657,7 +640,7 @@ TABLES = []  # set by runner
 def run_verification_pipeline(modes=None, export_audit=True):
     """
     modes: None -> process gene + snp tables.
-           Iterable of 'gene' / 'snp' -> only those (e.g. ['gene'] today, ['snp'] tomorrow).
+           Iterable of 'gene' / 'snp' -> only those.
     export_audit: write phenotype_replacement_audit.xlsx when True (once at end).
     """
     if modes is None:
@@ -770,9 +753,7 @@ def run_verification_pipeline(modes=None, export_audit=True):
             gb_notes.append(gb_note)
             final_levels.append(final_level)
 
-            # Unconditional progress heartbeat (independent of VERBOSE) so a
-            # multi-hour run doesn't look "stuck" with no output. Printed
-            # every 5 rows, plus always on the very first and last row.
+            # Progress line every 5 rows.
             done = i + 1
             if done % 5 == 0 or done == 1 or done == len(df):
                 elapsed = time.monotonic() - _mode_start_t

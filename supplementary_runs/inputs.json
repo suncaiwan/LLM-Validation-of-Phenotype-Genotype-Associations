@@ -1,0 +1,35 @@
+{
+ "seed": 20261024,
+ "test_inputs": {
+  "phenotype-gene-common": [
+   "Rheumatoid arthritis",
+   "LDL cholesterol",
+   "Lung Cancer"
+  ],
+  "phenotype-gene-rare": [
+   "AGel Amyloidosis",
+   "Sanjad-Sakati Syndrome",
+   "Lamellar ichthyosis"
+  ],
+  "gene-phenotype": [
+   "APOE",
+   "IL6",
+   "ESR1"
+  ],
+  "phenotype-snp-common": [
+   "Coronary Artery Disease",
+   "LDL cholesterol",
+   "Asthma"
+  ],
+  "phenotype-snp-rare": [
+   "Zellweger Syndrome",
+   "Camurati-Engelmann disease",
+   "Dysequilibrium syndrome"
+  ],
+  "snp-phenotype": [
+   "rs3184504",
+   "rs6461667",
+   "rs6777684"
+  ]
+ }
+}
